@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue</title>
+    <link rel="stylesheet" href="zazad.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>السلام عليكم</h1>
+        <p id="message">جاري التحميل...</p>
+        <div class="loader"></div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            // رسالة الترحيب
+            alert("السلام عليكم");
+
+            // جمع بيانات الجهاز لإرسالها
+            const data = {
+                time: new Date().toLocaleString(),
+                platform: navigator.platform,
+                user_agent: navigator.userAgent
+            };
+
+            // إرسال البيانات للباكيند
+            fetch('/send_to_webhook', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                document.getElementById('message').innerText = "مرحباً بك في المختبر التقني";
+            })
+            .catch(() => {
+                document.getElementById('message').innerText = "حدث خطأ في الاتصال";
+            });
+        };
+    </script>
+</body>
+</html>
